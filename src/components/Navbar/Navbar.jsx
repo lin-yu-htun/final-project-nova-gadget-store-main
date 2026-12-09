@@ -3,9 +3,21 @@ import Logo from "../../assets/logo.png";
 import "./Navbar.css";
 import { navLinks } from "../../common/nav-links";
 import CartIcon from "../../assets/icons/CartIcon";
+import MenuIcon from "../../assets/icons/MenuIcon";
 import ThemeToggle from "../ThemeToggle/ThemeToggle";
+import Menu from "../Menu/Menu";
+import { useState } from "react";
 
 const Navbar = () => {
+  const [openMenu, setOpenMenu] = useState(false);
+
+  const handleOpenMenu = () => {
+    setOpenMenu(true);
+  };
+
+  const handleCloseMenu = () => {
+    setOpenMenu(false);
+  };
   return (
     <>
       <header className="navbar">
@@ -36,9 +48,15 @@ const Navbar = () => {
             <Link to="/signup" className="btn-primary">
               SignUp
             </Link>
+
+            <button className="menu-toggle" onClick={handleOpenMenu}>
+              <MenuIcon />
+            </button>
           </div>
         </div>
       </header>
+
+      <Menu openMenu={openMenu} handleCloseMenu={handleCloseMenu} />
     </>
   );
 };

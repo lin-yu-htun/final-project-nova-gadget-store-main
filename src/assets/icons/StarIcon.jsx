@@ -3,8 +3,8 @@ import React from "react";
 const StarIcon = ({ className }) => {
   return (
     <svg
-      width="400"
-      height="400"
+      width="16"
+      height="16"
       viewBox="0 0 800 800"
       fill="currentColor"
       xmlns="http://www.w3.org/2000/svg"
