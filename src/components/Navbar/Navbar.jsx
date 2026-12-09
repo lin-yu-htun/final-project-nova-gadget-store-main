@@ -3,6 +3,7 @@ import Logo from "../../assets/logo.png";
 import "./Navbar.css";
 import { navLinks } from "../../common/nav-links";
 import CartIcon from "../../assets/icons/CartIcon";
+import ThemeToggle from "../ThemeToggle/ThemeToggle";
 
 const Navbar = () => {
   return (
@@ -23,6 +24,8 @@ const Navbar = () => {
           </nav>
 
           <div className="nav-actions">
+            <ThemeToggle />
+
             <Link to="/cart" className="cart-btn">
               <CartIcon />
               <span className="cart-count">1</span>
