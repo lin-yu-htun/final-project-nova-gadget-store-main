@@ -18,6 +18,11 @@
   font-size: 22px;
   margin-bottom: 14px;
 }
+.footer-logo img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
 .footer-text {
   color: var(--text-primary);
   max-width: 320px;
