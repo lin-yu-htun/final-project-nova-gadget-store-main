@@ -58,6 +58,32 @@ const Home = () => {
           </div>
         </div>
       </section>
+
+      <section className="section">
+        <div className="container">
+          <div className="promo-banner">
+            <div className="promo-text">
+              <span className="hero-badge">
+                <span className="dot" /> Limited Time
+              </span>
+              <h2>
+                Save up to <span className="text-accent">40%</span> on Gaming
+                Gear
+              </h2>
+              <p>Upgrade your setup with our biggest sale of the season.</p>
+              <Link to="/shop?category=gaming" className="btn-primary">
+                Shop Gaming
+              </Link>
+            </div>
+            <div className="promo-image">
+              <img
+                src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=900"
+                alt="Gaming setup promotional banner"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   );
 };
