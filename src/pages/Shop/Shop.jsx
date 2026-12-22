@@ -1,12 +1,47 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./Shop.css";
 import { categories, products } from "../../data/products";
 import ProductCard from "../../components/ProductCard/ProductCard";
+import { useSearchParams } from "react-router-dom";
 
 const Shop = () => {
-  const [activeCategory, setActiveCategory] = useState("all");
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const categoryValueFromURL = searchParams.get("category");
+
+  console.log(categoryValueFromURL);
+
+  const [activeCategory, setActiveCategory] = useState(() => {
+    return categoryValueFromURL || "all";
+  });
+
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState("default");
+
+  useEffect(() => {
+    const currentCategoryFromURL = searchParams.get("category") || "all";
+
+    if (activeCategory !== currentCategoryFromURL) {
+      if (activeCategory === "all") {
+        setSearchParams({}, { replace: true });
+      } else {
+        setSearchParams({ category: activeCategory }, { replace: true });
+      }
+    }
+
+    // Method2
+    // const currentCategoryInURL = searchParams.get("category");
+    // if (activeCategory !== currentCategoryInURL) {
+    //   const newParams = new URLSearchParams(searchParams);
+
+    //   if (activeCategory === "all") {
+    //     newParams.delete("category");
+    //   } else {
+    //     newParams.set("category", activeCategory);
+    //   }
+    //   setSearchParams(newParams, { replace: true });
+    // }
+  }, [activeCategory, setSearchParams]);
 
   let visibleProducts = products.filter((product) => {
     const matchCategory =
