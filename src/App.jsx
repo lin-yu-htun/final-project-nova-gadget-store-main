@@ -28,7 +28,7 @@ const App = () => {
           <Route path="/contact" element={<Contact />} />
           <Route path="/signin" element={<SignIn />} />
           <Route path="/signup" element={<SignUp />} />
-          <Route path="/tankyou" element={<ThankYou />} />
+          <Route path="/thankyou" element={<ThankYou />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

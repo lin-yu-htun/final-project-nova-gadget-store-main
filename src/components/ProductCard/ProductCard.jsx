@@ -1,7 +1,9 @@
 import StarIcon from "../../assets/icons/StarIcon";
+import { useCart } from "../../context/CartContext";
 import "./ProductCard.css";
 
 const ProductCard = ({ product }) => {
+  const { addToCart } = useCart();
   return (
     <article className="product-card">
       <div className="product-image-wrap">
@@ -21,7 +23,9 @@ const ProductCard = ({ product }) => {
         <div className="product-footer">
           <span className="product-price">${product.price}</span>
 
-          <button className="add-btn">Add to cart</button>
+          <button onClick={() => addToCart(product)} className="add-btn">
+            Add to cart
+          </button>
         </div>
       </div>
     </article>

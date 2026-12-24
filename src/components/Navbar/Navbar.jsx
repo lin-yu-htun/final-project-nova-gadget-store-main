@@ -7,9 +7,12 @@ import MenuIcon from "../../assets/icons/MenuIcon";
 import ThemeToggle from "../ThemeToggle/ThemeToggle";
 import Menu from "../Menu/Menu";
 import { useState } from "react";
+import { useCart } from "../../context/CartContext";
 
 const Navbar = () => {
   const [openMenu, setOpenMenu] = useState(false);
+
+  const { cartItems } = useCart();
 
   const handleOpenMenu = () => {
     setOpenMenu(true);
@@ -40,7 +43,9 @@ const Navbar = () => {
 
             <Link to="/cart" className="cart-btn">
               <CartIcon />
-              <span className="cart-count">1</span>
+              {cartItems.length !== 0 && (
+                <span className="cart-count">{cartItems.length}</span>
+              )}
             </Link>
             <Link to="/signin" className="btn-ghost">
               SignIn
